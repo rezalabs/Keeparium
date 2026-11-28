@@ -1,0 +1,279 @@
+/* Shared UI primitives: buttons, icon buttons, the segmented control, category
+   tags, form fields, and the divider rule. Imported by index.astro after
+   global.css. Selectors stay class-level so they never fight the element
+   selectors in the reset. */
+
+/* Buttons ---------------------------------------------------------------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  height: var(--target);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-md);
+  font-family: var(--font-ui);
+  font-size: var(--fs-ui);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow-foot);
+  white-space: nowrap;
+  user-select: none;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.btn:hover {
+  background: var(--surface-3);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* The primary action is set in the ink itself, so it is the darkest mark on a
+   light page and the lightest on a dark one. The transparent border becomes
+   visible in forced-colours mode. */
+.btn--primary {
+  background: var(--action);
+  color: var(--on-action);
+  border-color: transparent;
+}
+
+.btn--primary:hover {
+  background: var(--action-hover);
+}
+
+.btn--primary:disabled:hover {
+  background: var(--action);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--ink-2);
+}
+
+.btn--ghost:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.btn--danger {
+  background: var(--expired-fill);
+  color: var(--expired-fill-ink);
+  border-color: transparent;
+}
+
+.btn--danger:hover {
+  background: var(--expired-strong);
+}
+
+.btn--sm {
+  height: 38px;
+  padding: 0 var(--s-3);
+  font-size: var(--fs-sm);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.iconbtn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  border-radius: var(--r-md);
+  color: var(--ink-2);
+  border: 1px solid transparent;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+  flex: none;
+}
+
+.iconbtn:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.iconbtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.iconbtn--active {
+  background: var(--surface);
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+/* Segmented control ------------------------------------------------------ */
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  flex: none;
+  max-width: 100%;
+}
+
+.segmented--wrap {
+  flex-wrap: wrap;
+}
+
+.segmented__option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-1);
+  height: 36px;
+  padding: 0 var(--s-3);
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.segmented__option:hover {
+  background: var(--surface-3);
+  color: var(--ink);
+}
+
+.segmented__option--active,
+.segmented__option--active:hover {
+  background: var(--action);
+  color: var(--on-action);
+}
+
+/* Category tag ----------------------------------------------------------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  height: 22px;
+  padding: 0 var(--s-2) 0 6px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+  font-family: var(--font-ui);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* The stored category colour is mixed toward the ink so it reads as identity
+   and never as a status hue. Tints mix in oklab, because oklch would rotate
+   the hue toward the ink's hue on the way. */
+.tag__glyph {
+  display: inline-grid;
+  place-items: center;
+  color: color-mix(in oklab, var(--cat) 70%, var(--ink));
+}
+
+/* Form fields ------------------------------------------------------------ */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-1);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  color: var(--ink-2);
+  line-height: 1.2;
+}
+
+.label__hint {
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
+  color: var(--ink-3);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-width: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 0.6875rem var(--s-3);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--ink-3);
+  opacity: 1;
+}
+
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  border-color: var(--focus);
+  background: var(--surface);
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.input:disabled,
+.select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 5rem;
+  line-height: var(--lh-base);
+}
+
+.select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat;
+  background-position: right var(--s-3) center;
+  padding-right: 2.25rem;
+  cursor: pointer;
+}
+
+.input[type="date"],
+.input[type="number"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Divider ---------------------------------------------------------------- */
+
+.rule {
+  height: 1px;
+  background: var(--line);
+  border: 0;
+  margin: 0;
+}

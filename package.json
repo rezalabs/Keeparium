@@ -1,0 +1,57 @@
+{
+  "name": "keeparium",
+  "version": "0.1.0",
+  "description": "A private, offline-first PWA expiry ledger for food, medicine, cosmetics, and documents. Your whole collection, kept in the browser, in six languages.",
+  "type": "module",
+  "license": "MIT",
+  "author": {
+    "name": "RezaLabs",
+    "url": "https://rezalabs.com"
+  },
+  "homepage": "https://rezalabs.github.io/Keeparium/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rezalabs/Keeparium.git"
+  },
+  "bugs": {
+    "url": "https://github.com/rezalabs/Keeparium/issues"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build && node scripts/generate-sw.mjs",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "astro check",
+    "build:icons": "node scripts/build-icons.mjs"
+  },
+  "keywords": [
+    "astro",
+    "svelte",
+    "pwa",
+    "offline",
+    "expiry-date",
+    "food-waste",
+    "indexeddb",
+    "i18n",
+    "inventory"
+  ],
+  "dependencies": {
+    "@astrojs/svelte": "^9.1.6",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/doto": "^5.3.0",
+    "astro": "^7.4.13",
+    "dexie": "^4.4.7",
+    "svelte": "^5.59.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "sharp": "^0.35.5",
+    "typescript": "^6.0.3",
+    "workbox-build": "^7.4.1"
+  }
+}

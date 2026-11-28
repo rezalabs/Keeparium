@@ -1,0 +1,204 @@
+/* Design tokens for the light and dark themes, imported first by index.astro.
+   Components reference the semantic roles below; only this file holds colour,
+   type, geometry, spacing, and motion values.
+
+   Colour carries one meaning in this product: how much shelf life an entry has
+   left. The chrome is a warm neutral family (canvas, surfaces, ink), the primary
+   action is set in the ink itself, and the only saturated hues are the three
+   status hues. Category colours are stored per category and are always mixed
+   down toward the ink, so identity never competes with urgency. */
+
+:root {
+  color-scheme: light;
+
+  /* Surfaces. The canvas sits a step darker than the entries so the white
+     surfaces read as separate pieces laid on it. --surface-2 is the sunken
+     field inside a surface (inputs, chips); --surface-3 is hover and selected. */
+  --canvas: oklch(93% 0.009 70);
+  --surface: oklch(99% 0.004 85);
+  --surface-2: oklch(97% 0.006 80);
+  --surface-3: oklch(89.5% 0.011 70);
+
+  /* Ink. --ink-3 is the lightest value allowed on informational text: it
+     clears 4.5:1 on every surface, including --surface-3. --ink-4 is for
+     strokes and decoration only and is never used for text. */
+  --ink: oklch(25.5% 0.018 60);
+  --ink-2: oklch(42% 0.018 60);
+  --ink-3: oklch(48% 0.016 65);
+  --ink-4: oklch(70% 0.012 70);
+
+  /* Lines. --line divides content; --line-strong bounds controls and clears
+     3:1 against the canvas, --surface, and --surface-2, where controls sit. */
+  --line: oklch(86% 0.011 70);
+  --line-strong: oklch(60% 0.014 70);
+
+  /* Status: expired. --expired-strong is the text value on light surfaces. */
+  --expired: oklch(54% 0.19 28);
+  --expired-strong: oklch(48% 0.17 28);
+  --expired-bg: oklch(95% 0.022 28);
+  --expired-fill: var(--expired);
+  --expired-fill-ink: var(--surface);
+
+  /* Status: expiring soon. The amber fill is too light for text on paper, so
+     text uses --soon-strong and the fill carries dark ink. */
+  --soon: oklch(80% 0.15 75);
+  --soon-strong: oklch(50% 0.11 65);
+  --soon-fill: var(--soon);
+  --soon-fill-ink: oklch(28% 0.05 60);
+
+  /* Status: fresh. A fresh entry stays a quiet tint; expiring and expired
+     entries turn solid, so urgency escalates with colour weight. */
+  --fresh: oklch(58% 0.12 155);
+  --fresh-strong: oklch(45% 0.1 155);
+  --fresh-bg: oklch(94% 0.035 155);
+  --fresh-fill: var(--fresh-bg);
+  --fresh-fill-ink: var(--fresh-strong);
+
+  /* Primary action, focus, and overlays. */
+  --action: var(--ink);
+  --action-hover: oklch(36% 0.02 60);
+  --on-action: var(--surface);
+  --focus: var(--ink);
+  --scrim: oklch(25.5% 0.018 60 / 0.48);
+
+  /* Brand mark colours; the same values are baked into public/favicon.svg,
+     scripts/icon*.svg, and the boot splash in index.astro. */
+  --mark-tile: #29211a;
+  --mark-track: #49413b;
+  --mark-arc: #5ccb89;
+  --mark-edge: transparent;
+
+  /* Type. Archivo carries every word and figure, with its width axis used for
+     the condensed headings and entry names. Doto, a dot-matrix face, is used
+     only for the large countdown numerals, where its dots stay legible. */
+  --font-ui: "Archivo Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-count: "Doto Variable", var(--font-ui);
+
+  --fs-xs: 0.75rem;     /* 12: tags, units, meta */
+  --fs-sm: 0.8125rem;   /* 13: status, dates, controls */
+  --fs-ui: 0.875rem;    /* 14: UI text and buttons */
+  --fs-body: 0.9375rem; /* 15: prose */
+  --fs-base: 1rem;      /* 16: input text */
+  --fs-md: 1.1875rem;   /* 19: entry names, dialog titles */
+  --fs-lg: 1.4375rem;   /* 23: counts */
+  --fs-xl: 1.75rem;     /* 28: page titles on phones */
+  --fs-2xl: 2.125rem;   /* 34: page titles on wide screens */
+
+  --fs-count: clamp(2rem, 8.5vw, 2.5rem);
+
+  --lh-tight: 1.1;
+  --lh-snug: 1.3;
+  --lh-base: 1.55;
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-heavy: 800;
+
+  /* Width axis of Archivo: titles condensed, entry names semi-condensed. */
+  --stretch-title: 78%;
+  --stretch-name: 90%;
+
+  --tracking-title: -0.01em;
+
+  /* Geometry: small corners on entries and controls, a slightly larger corner
+     on sheets and dialogs. */
+  --r-sm: 3px;
+  --r-md: 5px;
+  --r-lg: 8px;
+  --r-round: 999px;
+
+  /* Elevation. Entries sit flat with a one-pixel foot; only floating layers
+     (sheets, dialogs, toasts) cast a shadow. */
+  --shadow-foot: 0 1px 0 oklch(25.5% 0.018 60 / 0.08);
+  --shadow-float: 0 18px 40px -16px oklch(25.5% 0.018 60 / 0.35),
+    0 3px 10px -4px oklch(25.5% 0.018 60 / 0.16);
+
+  /* Spacing scale on a 4px step. */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.25rem;
+  --s-6: 1.5rem;
+  --s-7: 2rem;
+  --s-8: 3rem;
+
+  /* Layout. */
+  --container: 760px;
+  --container-narrow: 620px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --header-h: 60px;
+  --stub-w: 4.75rem;
+
+  /* Motion: short and decelerating, used only to show what changed. */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --t-fast: 120ms;
+  --t-base: 200ms;
+
+  --target: 44px;
+
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-dock: 35;
+  --z-sheet: 60;
+  --z-toast: 70;
+
+  /* Native select chevron, stroked in --ink-3 (#645c54). */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23645c54' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Elevation reads as lightness: the canvas is darkest, entries lift one
+     step, and hover lifts one more. */
+  --canvas: oklch(18.5% 0.008 65);
+  --surface: oklch(22.5% 0.009 65);
+  --surface-2: oklch(20.5% 0.008 65);
+  --surface-3: oklch(27.5% 0.01 65);
+
+  --ink: oklch(93.5% 0.01 85);
+  --ink-2: oklch(80% 0.012 80);
+  --ink-3: oklch(70% 0.012 75);
+  --ink-4: oklch(45% 0.01 70);
+
+  --line: oklch(31% 0.01 65);
+  --line-strong: oklch(52% 0.012 70);
+
+  --expired: oklch(68% 0.17 25);
+  --expired-strong: oklch(76% 0.13 25);
+  --expired-bg: oklch(27% 0.05 25);
+  --expired-fill: var(--expired);
+  --expired-fill-ink: oklch(20% 0.03 25);
+
+  --soon: oklch(82% 0.14 78);
+  --soon-strong: oklch(85% 0.12 80);
+  --soon-fill: var(--soon);
+  --soon-fill-ink: oklch(26% 0.05 60);
+
+  --fresh: oklch(74% 0.13 155);
+  --fresh-strong: oklch(80% 0.11 155);
+  --fresh-bg: oklch(30% 0.05 155);
+  --fresh-fill: var(--fresh-bg);
+  --fresh-fill-ink: var(--fresh-strong);
+
+  --action: var(--ink);
+  --action-hover: oklch(85% 0.012 80);
+  --on-action: var(--canvas);
+  --focus: var(--ink);
+  --scrim: oklch(10% 0.006 65 / 0.66);
+
+  --mark-tile: #28211c;
+  --mark-track: #4e4640;
+  --mark-arc: #5ccb89;
+  --mark-edge: #3a342f;
+
+  --shadow-foot: 0 1px 0 oklch(0% 0 0 / 0.35);
+  --shadow-float: 0 22px 48px -18px oklch(0% 0 0 / 0.75), 0 4px 12px -4px oklch(0% 0 0 / 0.5);
+
+  /* Native select chevron, stroked in --ink-3 (#a39d96). */
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a39d96' stroke-width='2.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}

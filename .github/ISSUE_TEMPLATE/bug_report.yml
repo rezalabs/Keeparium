@@ -1,0 +1,92 @@
+name: Bug report
+description: Something in Keeparium behaves incorrectly
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. Keeparium is a static app with no server, so the browser, the device, and whether the app is installed all matter.
+
+        Do not report a security problem here; use the private channel in [SECURITY.md](https://github.com/rezalabs/Keeparium/blob/main/SECURITY.md) instead. Do not paste a backup file.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the app
+        2. File an entry with ...
+        3. Select the "Expiring" count
+      description: The shortest sequence that shows the problem.
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Shown in Settings, in the About panel.
+      placeholder: "0.1.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: install-state
+    attributes:
+      label: How are you running Keeparium?
+      options:
+        - Installed to the home screen or desktop
+        - Open in a browser tab
+        - A local development build
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and operating system
+      placeholder: Firefox 145 on Windows 11, or Safari on iOS 19
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the app?
+      options:
+        - The entry list or the counts
+        - Filing or editing an entry
+        - Search, filtering, or sorting
+        - Language or translation
+        - Theme or layout
+        - Reminders or notifications
+        - Backup export or import
+        - Installing the app or offline use
+        - Something else
+    validations:
+      required: true
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output
+      description: Anything shown in the browser console, with personal data removed.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else
+      description: Drag an image in here if the problem is visual.
+    validations:
+      required: false
