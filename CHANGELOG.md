@@ -26,6 +26,7 @@ The first public release. Versions below 1.0.0 may change behavior and the backu
 - Installable as a home-screen or desktop app, with a generated service worker that precaches the whole app for offline use.
 - Keyboard support throughout, a focus trap in every dialog and sheet, forced-colours support, and reduced-motion support.
 - A GitHub Pages deployment at <https://rezalabs.github.io/Keeparium/>, built from the same source as a root-domain build through the `BASE_PATH` and `SITE_ORIGIN` environment variables.
+- A branded 404 page for an address that matches no file, which returns to the app.
 
 [Unreleased]: https://github.com/rezalabs/Keeparium/compare/v0.1.0...HEAD
 

@@ -1,0 +1,129 @@
+---
+  // Served by GitHub Pages at every path that has no file, at any depth. It is
+  // static HTML with no island, so it shows English text rather than following
+  // the visitor's stored locale, and every URL it emits is built from APP_BASE.
+  import archivoLatin from "@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url";
+  import dotoLatin from "@fontsource-variable/doto/files/doto-latin-wght-normal.woff2?url";
+  import "../styles/tokens.css";
+  import "../styles/global.css";
+  import BrandMark from "../components/BrandMark.svelte";
+  import { APP_BASE, APP_NAME } from "../lib/constants";
+
+  const base = APP_BASE;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{`Page not found · ${APP_NAME}`}</title>
+    <meta name="description" content="This address does not match anything in Keeparium." />
+    <meta name="robots" content="noindex" />
+
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <link rel="apple-touch-icon" href={`${base}icon-192.png`} />
+    <link rel="manifest" href={`${base}manifest.webmanifest`} />
+
+    <meta name="theme-color" content="#ece7e2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#15120f" media="(prefers-color-scheme: dark)" />
+
+    <link rel="preload" href={archivoLatin} as="font" type="font/woff2" crossorigin />
+    <Fragment
+      set:html={`<style>@font-face{font-family:"Archivo Variable";font-style:normal;font-display:swap;font-weight:100 900;font-stretch:62% 125%;src:url(${archivoLatin}) format("woff2-variations")}@font-face{font-family:"Doto Variable";font-style:normal;font-display:swap;font-weight:100 900;src:url(${dotoLatin}) format("woff2-variations")}</style>`}
+    />
+
+    <script is:inline>
+      // Matches the boot script on the app page so a returning visitor's theme
+      // applies before first paint.
+      (function () {
+        try {
+          var storedTheme = localStorage.getItem("keeparium.theme");
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme =
+            storedTheme === "light" || storedTheme === "dark"
+              ? storedTheme
+              : prefersDark
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", theme);
+        } catch (e) {
+          /* localStorage or matchMedia unavailable; defaults hold. */
+        }
+      })();
+    </script>
+
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: var(--gutter);
+      }
+
+      .notfound {
+        display: flex;
+        flex-direction: column;
+        gap: var(--s-4);
+        width: 100%;
+        max-width: 34rem;
+        padding: var(--s-7) var(--s-6);
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r-lg);
+        box-shadow: var(--shadow-foot);
+      }
+
+      .notfound__code {
+        font-family: var(--font-count);
+        font-size: var(--fs-md);
+        font-weight: var(--fw-bold);
+        letter-spacing: 0.06em;
+        color: var(--ink-3);
+      }
+
+      h1 {
+        font-size: clamp(var(--fs-xl), 5vw, var(--fs-2xl));
+        font-stretch: var(--stretch-title);
+        font-weight: var(--fw-heavy);
+        letter-spacing: var(--tracking-title);
+      }
+
+      p {
+        color: var(--ink-2);
+        text-wrap: pretty;
+      }
+
+      .notfound__home {
+        align-self: flex-start;
+        margin-top: var(--s-2);
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--target);
+        padding: 0 var(--s-5);
+        background-color: var(--action);
+        color: var(--on-action);
+        border-radius: var(--r-md);
+        font-size: var(--fs-ui);
+        font-weight: var(--fw-semibold);
+        text-decoration: none;
+        transition: background-color var(--t-fast) var(--ease);
+      }
+
+      .notfound__home:hover {
+        background-color: var(--action-hover);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="notfound">
+      <BrandMark size={40} />
+      <p class="notfound__code">404</p>
+      <h1>Page not found</h1>
+      <p>This address does not match anything in {APP_NAME}. Your entries stay in this browser and are untouched by a wrong link.</p>
+      <a class="notfound__home" href={base}>{`Open ${APP_NAME}`}</a>
+    </main>
+  </body>
+</html>
